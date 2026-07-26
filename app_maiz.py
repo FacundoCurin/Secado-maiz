@@ -212,11 +212,49 @@ with st.sidebar:
         fecha_silking = st.date_input("Fecha de silking (R1)", value=date(2023, 2, 14))
 
     with st.expander("🧪 Muestreos", expanded=True):
-        st.caption(
-            "Completá la tabla con las fechas y pesos de cada muestreo.\n"
-            "**PH** = peso húmedo (g) · **PS** = peso seco (g) · **NG** = nº granos pesados.\n"
-            "Usá el botón ➕ para agregar filas."
-        )
+        # ── Subir planilla ────────────────────────────────────────────────
+        template_csv = "Fecha,PH (g),PS (g),NG\n2023-03-01,0.81,0.09,15\n2023-03-10,3.76,1.21,15\n"
+        st.download_button("⬇️ Descargar template CSV", template_csv,
+                           "template_muestreos.csv", "text/csv",
+                           use_container_width=True, key="dl_tpl")
+
+        archivo = st.file_uploader("Subir planilla (Excel o CSV)",
+                                   type=["xlsx","xls","csv"], key="upload_muest")
+        if archivo is not None:
+            try:
+                if archivo.name.endswith(".csv"):
+                    df_up = pd.read_csv(archivo)
+                else:
+                    df_up = pd.read_excel(archivo)
+                # normalizar nombres de columnas
+                df_up.columns = [str(c).strip() for c in df_up.columns]
+                col_map = {}
+                for c in df_up.columns:
+                    cl = c.lower()
+                    if "fecha" in cl or "date" in cl:
+                        col_map[c] = "Fecha"
+                    elif cl in ("ph","ph (g)") or "humedo" in cl or "húmedo" in cl or "wet" in cl:
+                        col_map[c] = "PH (g)"
+                    elif cl in ("ps","ps (g)") or "seco" in cl or "dry" in cl:
+                        col_map[c] = "PS (g)"
+                    elif cl in ("ng","n granos","ngranos","granos","n") or "grain" in cl:
+                        col_map[c] = "NG"
+                df_up = df_up.rename(columns=col_map)
+                cols_ok = [c for c in ["Fecha","PH (g)","PS (g)","NG"] if c in df_up.columns]
+                df_up = df_up[cols_ok].dropna(how="all")
+                if "Fecha" in df_up.columns:
+                    df_up["Fecha"] = pd.to_datetime(df_up["Fecha"], dayfirst=True).dt.date
+                if "NG" in df_up.columns:
+                    df_up["NG"] = pd.to_numeric(df_up["NG"], errors="coerce").fillna(15).astype(int)
+                for c in ["PH (g)","PS (g)"]:
+                    if c in df_up.columns:
+                        df_up[c] = pd.to_numeric(df_up[c], errors="coerce")
+                st.session_state["tabla_upload"] = df_up
+                st.success(f"✅ {len(df_up)} filas cargadas")
+            except Exception as e:
+                st.error(f"No se pudo leer el archivo: {e}")
+
+        # ── Tabla editable ────────────────────────────────────────────────
         tabla_default = pd.DataFrame({
             "Fecha": [date(2023, 3, 1),  date(2023, 3, 10), date(2023, 3, 20),
                       date(2023, 3, 28), date(2023, 4, 12), date(2023, 5, 5),
@@ -225,8 +263,10 @@ with st.sidebar:
             "PS (g)": [0.09, 1.21, 2.82, 3.43, 4.43, 5.25, 5.21, 4.14, 5.21],
             "NG":     [15] * 9,
         })
+        tabla_init = st.session_state.get("tabla_upload", tabla_default)
+        st.caption("**PH** = peso húmedo (g) · **PS** = peso seco (g) · **NG** = nº granos")
         muest_raw = st.data_editor(
-            tabla_default,
+            tabla_init,
             num_rows="dynamic",
             use_container_width=True,
             column_config={
