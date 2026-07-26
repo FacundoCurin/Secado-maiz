@@ -80,6 +80,62 @@ LOCALIDADES_PRED = {
 }
 COLORS = ["#2F5496", "#C55A11", "#375623", "#7030A0", "#BF0000", "#1F6B75"]
 
+# ── Datos de validación — Chazarreta et al. (2023) ────────────────────────────
+# Fuente: Modelo_Secado_Maiz.xlsx — hojas K_ajustados y Predicciones_HG
+# Campaña 2022-23: Pergamino. Campaña 2023-24: Pergamino.
+# kpre/kpost calculados con las ecuaciones del paper a partir del clima observado.
+# k_obs ajustado minimizando RMSE entre HG predicho y observado (curva exponencial).
+EJEMPLOS_PAPER = {
+  "2022-23|NK979|Plot1": {"campania":"2022-23","hibrido":"NK979","plot":1,"silking":"2023-02-14","r6":"2023-04-12","kmpm":0.3869,"me_media":0.1089,"k_obs":0.01376,"sr_pre":19.53,"vpd_pre":1.523,"sr_post":10.2,"vpd_post":0.429,"obs_dias":[0,23,51,65,79],"obs_hg":[38.69,32.25,26.73,18.51,21.34]},
+  "2022-23|PO 623 VYGR|Plot1": {"campania":"2022-23","hibrido":"PO 623 VYGR","plot":1,"silking":"2023-02-20","r6":"2023-05-02","kmpm":0.3025,"me_media":0.1125,"k_obs":0.01557,"sr_pre":17.45,"vpd_pre":1.288,"sr_post":9.27,"vpd_post":0.354,"obs_dias":[0,31,45,59,76,90,104],"obs_hg":[30.25,17.69,18.15,15.9,17.04,16.14,12.95]},
+  "2022-23|DK72-20|Plot2": {"campania":"2022-23","hibrido":"DK72-20","plot":2,"silking":"2023-02-27","r6":"2023-05-02","kmpm":0.3639,"me_media":0.111,"k_obs":0.01305,"sr_pre":16.89,"vpd_pre":1.231,"sr_post":9.47,"vpd_post":0.366,"obs_dias":[0,31,45,59,76,90,104,118],"obs_hg":[36.39,28.18,25.36,22.85,19.75,17.18,14.28,13.95]},
+  "2022-23|PO 623 VYGR|Plot2": {"campania":"2022-23","hibrido":"PO 623 VYGR","plot":2,"silking":"2023-02-09","r6":"2023-03-27","kmpm":0.377,"me_media":0.1045,"k_obs":0.03334,"sr_pre":21.39,"vpd_pre":1.935,"sr_post":12.03,"vpd_post":0.511,"obs_dias":[0,16,39,67,81],"obs_hg":[37.7,29.74,13.31,13.64,15.12]},
+  "2022-23|Illinois 550|Plot3": {"campania":"2022-23","hibrido":"Illinois 550","plot":3,"silking":"2023-02-10","r6":"2023-03-28","kmpm":0.3271,"me_media":0.1046,"k_obs":0.03877,"sr_pre":21.29,"vpd_pre":1.898,"sr_post":11.93,"vpd_post":0.509,"obs_dias":[0,38,66,80],"obs_hg":[29.25,12.64,14.21,15.62]},
+  "2022-23|NK979|Plot3": {"campania":"2022-23","hibrido":"NK979","plot":3,"silking":"2023-02-28","r6":"2023-06-02","kmpm":0.3281,"me_media":0.1114,"k_obs":0.01513,"sr_pre":14.6,"vpd_pre":0.95,"sr_post":9.12,"vpd_post":0.35,"obs_dias":[0,14,28,45,59,73,87],"obs_hg":[32.81,29.59,27.28,20.56,22.3,17.65,14.84]},
+  "2022-23|Stine9820|Plot3": {"campania":"2022-23","hibrido":"Stine9820","plot":3,"silking":"2023-03-08","r6":"2023-06-02","kmpm":0.3525,"me_media":0.1114,"k_obs":0.01377,"sr_pre":13.8,"vpd_pre":0.798,"sr_post":9.12,"vpd_post":0.35,"obs_dias":[0,14,28,45,59,73,87],"obs_hg":[35.25,34.88,28.67,25.17,22.26,18.88,15.62]},
+  "2022-23|Illinois 550|Plot4": {"campania":"2022-23","hibrido":"Illinois 550","plot":4,"silking":"2023-03-08","r6":"2023-04-21","kmpm":0.4019,"me_media":0.1109,"k_obs":0.01638,"sr_pre":16.62,"vpd_pre":1.097,"sr_post":9.57,"vpd_post":0.386,"obs_dias":[0,11,42,56,70,87,101,115],"obs_hg":[40.19,40.19,25.56,22.16,19.88,18.46,16.89,13.77]},
+  "2022-23|Stine9734|Plot4": {"campania":"2022-23","hibrido":"Stine9734","plot":4,"silking":"2023-02-21","r6":"2023-05-02","kmpm":0.3458,"me_media":0.1125,"k_obs":0.02019,"sr_pre":17.3,"vpd_pre":1.282,"sr_post":9.27,"vpd_post":0.354,"obs_dias":[0,31,45,59,76,90,104],"obs_hg":[34.58,21.32,21.4,17.53,17.95,16.17,13.84]},
+  "2022-23|Stine9741|Plot4": {"campania":"2022-23","hibrido":"Stine9741","plot":4,"silking":"2023-02-10","r6":"2023-04-12","kmpm":0.3785,"me_media":0.1089,"k_obs":0.02053,"sr_pre":19.87,"vpd_pre":1.6,"sr_post":10.2,"vpd_post":0.429,"obs_dias":[0,23,51,65,79],"obs_hg":[37.85,26.96,18.12,20.4,16.81]},
+  "2022-23|NK979|Plot5": {"campania":"2022-23","hibrido":"NK979","plot":5,"silking":"2023-03-15","r6":"2023-06-16","kmpm":0.3624,"me_media":0.1114,"k_obs":0.0181,"sr_pre":12.52,"vpd_pre":0.581,"sr_post":9.12,"vpd_post":0.352,"obs_dias":[0,14,31,45,59,73],"obs_hg":[36.24,31.15,25.39,22.77,20.16,16.68]},
+  "2022-23|Stine9820|Plot5": {"campania":"2022-23","hibrido":"Stine9820","plot":5,"silking":"2023-02-09","r6":"2023-05-02","kmpm":0.3622,"me_media":0.1125,"k_obs":0.02126,"sr_pre":18.41,"vpd_pre":1.386,"sr_post":9.27,"vpd_post":0.354,"obs_dias":[0,3,31,45,59,76,90,104],"obs_hg":[36.22,26.7,16.72,18.65,17.17,20.23,17.73,13.78]},
+  "2022-23|Illinois 550|Plot6": {"campania":"2022-23","hibrido":"Illinois 550","plot":6,"silking":"2023-02-24","r6":"2023-04-12","kmpm":0.3746,"me_media":0.1099,"k_obs":0.02133,"sr_pre":18.84,"vpd_pre":1.516,"sr_post":9.88,"vpd_post":0.401,"obs_dias":[0,20,51,65,79,96,110,124],"obs_hg":[37.46,22.74,17.63,17.93,19.79,16.42,15.01,13.8]},
+  "2022-23|Stine9734|Plot6": {"campania":"2022-23","hibrido":"Stine9734","plot":6,"silking":"2023-03-07","r6":"2023-03-27","kmpm":0.3932,"me_media":0.1085,"k_obs":0.0083,"sr_pre":18.36,"vpd_pre":1.694,"sr_post":10.64,"vpd_post":0.434,"obs_dias":[0,9,16,25,36,39,67,81,95,112,126,140],"obs_hg":[39.32,62.08,29.82,46.08,46.08,17.62,16.77,15.8,20.86,19.87,17.42,13.82]},
+  "2022-23|DK72-20|Plot7": {"campania":"2022-23","hibrido":"DK72-20","plot":7,"silking":"2023-02-11","r6":"2023-03-28","kmpm":0.3701,"me_media":0.1046,"k_obs":0.01979,"sr_pre":21.14,"vpd_pre":1.875,"sr_post":11.93,"vpd_post":0.509,"obs_dias":[0,15,38,66,80],"obs_hg":[37.01,33.36,24.61,15.04,14.82]},
+  "2022-23|Stine9741|Plot7": {"campania":"2022-23","hibrido":"Stine9741","plot":7,"silking":"2023-02-25","r6":"2023-06-02","kmpm":0.3612,"me_media":0.1114,"k_obs":0.02466,"sr_pre":14.95,"vpd_pre":0.985,"sr_post":9.12,"vpd_post":0.35,"obs_dias":[0,14,28,45,59,73,87],"obs_hg":[25.78,23.88,20.11,18.48,15.39,14.22,13.73]},
+  "2022-23|NK979|Plot8": {"campania":"2022-23","hibrido":"NK979","plot":8,"silking":"2023-03-02","r6":"2023-06-02","kmpm":0.3677,"me_media":0.1114,"k_obs":0.01744,"sr_pre":14.44,"vpd_pre":0.912,"sr_post":9.12,"vpd_post":0.35,"obs_dias":[0,14,28,45,59,73,87],"obs_hg":[30.9,30.74,23.74,23.76,19.07,16.93,13.91]},
+  "2022-23|PO 623 VYGR|Plot8": {"campania":"2022-23","hibrido":"PO 623 VYGR","plot":8,"silking":"2023-02-06","r6":"2023-03-27","kmpm":0.364,"me_media":0.1045,"k_obs":0.03112,"sr_pre":21.54,"vpd_pre":1.966,"sr_post":12.03,"vpd_post":0.511,"obs_dias":[0,16,39,67,81],"obs_hg":[36.4,28.72,14.82,13.98,14.35]},
+  "2022-23|DK72-20|Plot9": {"campania":"2022-23","hibrido":"DK72-20","plot":9,"silking":"2023-02-27","r6":"2023-05-02","kmpm":0.3679,"me_media":0.1125,"k_obs":0.01576,"sr_pre":16.89,"vpd_pre":1.231,"sr_post":9.27,"vpd_post":0.354,"obs_dias":[0,31,45,59,76,90,104],"obs_hg":[36.79,27.08,22.21,19.82,21.84,18.98,14.61]},
+  "2022-23|Stine9741|Plot9": {"campania":"2022-23","hibrido":"Stine9741","plot":9,"silking":"2023-02-10","r6":"2023-04-12","kmpm":0.3512,"me_media":0.1089,"k_obs":0.01872,"sr_pre":19.87,"vpd_pre":1.6,"sr_post":10.2,"vpd_post":0.429,"obs_dias":[0,23,51,65,79],"obs_hg":[35.12,27.1,18.28,20.04,16.04]},
+  "2022-23|Stine9820|Plot9": {"campania":"2022-23","hibrido":"Stine9820","plot":9,"silking":"2023-03-07","r6":"2023-06-02","kmpm":0.3535,"me_media":0.1114,"k_obs":0.01632,"sr_pre":13.9,"vpd_pre":0.819,"sr_post":9.12,"vpd_post":0.35,"obs_dias":[0,14,28,45,59,73,87],"obs_hg":[35.35,33.57,27.85,23.89,21.29,16.7,13.93]},
+  "2022-23|PO 623 VYGR|Plot10": {"campania":"2022-23","hibrido":"PO 623 VYGR","plot":10,"silking":"2023-02-20","r6":"2023-05-02","kmpm":0.3473,"me_media":0.1125,"k_obs":0.02031,"sr_pre":17.45,"vpd_pre":1.288,"sr_post":9.27,"vpd_post":0.354,"obs_dias":[0,31,45,59,76,90,104],"obs_hg":[34.73,15.3,16.58,14.85,16.68,15.32,13.53]},
+  "2022-23|Stine9734|Plot10": {"campania":"2022-23","hibrido":"Stine9734","plot":10,"silking":"2023-02-08","r6":"2023-03-27","kmpm":0.3905,"me_media":0.1045,"k_obs":0.02281,"sr_pre":21.2,"vpd_pre":1.946,"sr_post":12.03,"vpd_post":0.511,"obs_dias":[0,16,39,67,81],"obs_hg":[39.04,31.57,21.21,16.02,15.79]},
+  "2022-23|DK72-20|Plot11": {"campania":"2022-23","hibrido":"DK72-20","plot":11,"silking":"2023-03-10","r6":"2023-06-02","kmpm":0.3266,"me_media":0.1114,"k_obs":0.01616,"sr_pre":13.56,"vpd_pre":0.756,"sr_post":9.12,"vpd_post":0.35,"obs_dias":[0,14,28,45,59,73,87],"obs_hg":[32.66,31.55,24.32,23.73,20.26,15.59,14.33]},
+  "2022-23|Illinois 550|Plot11": {"campania":"2022-23","hibrido":"Illinois 550","plot":11,"silking":"2023-02-25","r6":"2023-05-02","kmpm":0.3094,"me_media":0.1125,"k_obs":0.02227,"sr_pre":17.16,"vpd_pre":1.256,"sr_post":9.27,"vpd_post":0.354,"obs_dias":[0,31,45,59,76,90,104],"obs_hg":[30.94,18.09,19.43,15.3,17.43,15.19,13.13]},
+  "2022-23|NK979|Plot11": {"campania":"2022-23","hibrido":"NK979","plot":11,"silking":"2023-02-13","r6":"2023-05-05","kmpm":0.3382,"me_media":0.1146,"k_obs":0.01728,"sr_pre":17.74,"vpd_pre":1.274,"sr_post":8.94,"vpd_post":0.341,"obs_dias":[0,28,42,56],"obs_hg":[33.82,25.91,19.15,22.41]},
+  "2022-23|DK72-20|Plot12": {"campania":"2022-23","hibrido":"DK72-20","plot":12,"silking":"2023-02-12","r6":"2023-04-12","kmpm":0.3835,"me_media":0.1089,"k_obs":0.02395,"sr_pre":19.62,"vpd_pre":1.553,"sr_post":10.2,"vpd_post":0.429,"obs_dias":[0,23,51,65,79],"obs_hg":[38.35,25.21,18.62,18.21,15.42]},
+  "2022-23|Stine9741|Plot12": {"campania":"2022-23","hibrido":"Stine9741","plot":12,"silking":"2023-03-11","r6":"2023-06-02","kmpm":0.3791,"me_media":0.1114,"k_obs":0.01796,"sr_pre":13.45,"vpd_pre":0.731,"sr_post":9.12,"vpd_post":0.35,"obs_dias":[0,14,28,45,59,73,87],"obs_hg":[37.91,33.29,27.51,25.03,20.99,17.12,14.34]},
+  "2022-23|Stine9820|Plot12": {"campania":"2022-23","hibrido":"Stine9820","plot":12,"silking":"2023-02-24","r6":"2023-05-02","kmpm":0.3999,"me_media":0.1125,"k_obs":0.0165,"sr_pre":17.27,"vpd_pre":1.264,"sr_post":9.27,"vpd_post":0.354,"obs_dias":[0,31,45,59,76,90,104],"obs_hg":[39.99,29.17,25.4,21.38,21.53,16.52,14.99]},
+  "2022-23|Illinois 550|Plot13": {"campania":"2022-23","hibrido":"Illinois 550","plot":13,"silking":"2023-03-08","r6":"2023-04-21","kmpm":0.4349,"me_media":0.1109,"k_obs":0.01833,"sr_pre":16.62,"vpd_pre":1.097,"sr_post":9.57,"vpd_post":0.386,"obs_dias":[0,11,42,56,70,87,101,115],"obs_hg":[43.49,43.49,25.69,22.71,18.77,18.63,15.65,12.96]},
+  "2022-23|Stine9741|Plot13": {"campania":"2022-23","hibrido":"Stine9741","plot":13,"silking":"2023-02-25","r6":"2023-05-02","kmpm":0.3958,"me_media":0.1125,"k_obs":0.01705,"sr_pre":17.16,"vpd_pre":1.256,"sr_post":9.27,"vpd_post":0.354,"obs_dias":[0,31,45,59,76,90,104],"obs_hg":[39.58,27.15,25.4,22.98,19.9,16.59,13.8]},
+  "2022-23|Stine9820|Plot13": {"campania":"2022-23","hibrido":"Stine9820","plot":13,"silking":"2023-02-08","r6":"2023-04-12","kmpm":0.3409,"me_media":0.1089,"k_obs":0.02053,"sr_pre":19.84,"vpd_pre":1.63,"sr_post":10.2,"vpd_post":0.429,"obs_dias":[0,23,51,65,79],"obs_hg":[34.09,27.22,14.9,20.07,15.14]},
+  "2022-23|Illinois 550|Plot14": {"campania":"2022-23","hibrido":"Illinois 550","plot":14,"silking":"2023-02-09","r6":"2023-03-28","kmpm":0.3775,"me_media":0.1046,"k_obs":0.03316,"sr_pre":21.38,"vpd_pre":1.914,"sr_post":11.93,"vpd_post":0.509,"obs_dias":[0,15,38,66,80],"obs_hg":[28.17,27.32,15.78,14.08,15.82]},
+  "2022-23|Stine9734|Plot14": {"campania":"2022-23","hibrido":"Stine9734","plot":14,"silking":"2023-03-07","r6":"2023-05-02","kmpm":0.36,"me_media":0.1125,"k_obs":0.01771,"sr_pre":15.93,"vpd_pre":1.047,"sr_post":9.27,"vpd_post":0.354,"obs_dias":[0,31,45,59,76,90,104],"obs_hg":[36.0,24.17,18.94,16.92,16.81,16.35,13.94]},
+  "2023-24|7220|Plot1": {"campania":"2023-24","hibrido":"7220","plot":1,"silking":"2024-02-21","r6":"2024-04-24","kmpm":0.3755,"me_media":0.1177,"k_obs":0.01337,"sr_pre":15.74,"vpd_pre":0.578,"sr_post":9.48,"vpd_post":0.271,"obs_dias":[0,26,36,50,62,75,83],"obs_hg":[37.55,30.46,26.41,24.52,21.22,15.29,16.45]},
+  "2023-24|9741|Plot2": {"campania":"2023-24","hibrido":"9741","plot":2,"silking":"2024-02-19","r6":"2024-05-30","kmpm":0.3685,"me_media":0.1179,"k_obs":0.02803,"sr_pre":13.89,"vpd_pre":0.482,"sr_post":9.06,"vpd_post":0.263,"obs_dias":[0,14,26,39,47],"obs_hg":[28.46,23.7,23.82,18.45,15.87]},
+  "2023-24|9946|Plot3": {"campania":"2023-24","hibrido":"9946","plot":3,"silking":"2024-02-14","r6":"2024-04-18","kmpm":0.3614,"me_media":0.1166,"k_obs":0.01862,"sr_pre":17.21,"vpd_pre":0.643,"sr_post":10.92,"vpd_post":0.303,"obs_dias":[0,6,15,22,32],"obs_hg":[36.14,25.54,20.79,23.91,27.09]},
+  "2023-24|979|Plot4": {"campania":"2023-24","hibrido":"979","plot":4,"silking":"2024-02-22","r6":"2024-03-27","kmpm":0.3628,"me_media":0.1164,"k_obs":0.005,"sr_pre":17.9,"vpd_pre":0.656,"sr_post":10.35,"vpd_post":0.316,"obs_dias":[0,8,14,22,28,54,64,78,90,103,111],"obs_hg":[36.28,50.02,53.11,44.16,42.43,35.48,32.09,28.0,27.33,23.01,18.47]},
+  "2023-24|9820|Plot5": {"campania":"2023-24","hibrido":"9820","plot":5,"silking":"2024-03-01","r6":"2024-05-30","kmpm":0.3613,"me_media":0.1179,"k_obs":0.02892,"sr_pre":13.3,"vpd_pre":0.427,"sr_post":9.06,"vpd_post":0.263,"obs_dias":[0,14,26,39,47],"obs_hg":[27.73,20.3,22.54,19.88,16.67]},
+  "2023-24|9734|Plot6": {"campania":"2023-24","hibrido":"9734","plot":6,"silking":"2024-02-29","r6":"2024-04-24","kmpm":0.3394,"me_media":0.1177,"k_obs":0.0141,"sr_pre":15.53,"vpd_pre":0.535,"sr_post":9.48,"vpd_post":0.271,"obs_dias":[0,9,16,26,36,50,62,75,83],"obs_hg":[33.94,32.41,30.33,39.01,22.52,21.26,19.18,13.59,15.05]},
+  "2023-24|550|Plot8": {"campania":"2023-24","hibrido":"550","plot":8,"silking":"2024-03-04","r6":"2024-04-24","kmpm":0.3631,"me_media":0.1155,"k_obs":0.02434,"sr_pre":15.21,"vpd_pre":0.515,"sr_post":10.56,"vpd_post":0.302,"obs_dias":[0,9,16,26],"obs_hg":[29.75,24.66,24.47,26.26]},
+  "2023-24|9734|Plot9": {"campania":"2023-24","hibrido":"9734","plot":9,"silking":"2024-02-29","r6":"2024-04-24","kmpm":0.3513,"me_media":0.1177,"k_obs":0.01568,"sr_pre":15.53,"vpd_pre":0.535,"sr_post":9.48,"vpd_post":0.271,"obs_dias":[0,26,36,50,62,75,83],"obs_hg":[35.13,25.25,21.85,20.71,17.9,17.11,13.54]},
+  "2023-24|9820|Plot10": {"campania":"2023-24","hibrido":"9820","plot":10,"silking":"2024-02-19","r6":"2024-05-30","kmpm":0.371,"me_media":0.1179,"k_obs":0.03019,"sr_pre":13.89,"vpd_pre":0.482,"sr_post":9.06,"vpd_post":0.263,"obs_dias":[0,14,26,39,47],"obs_hg":[24.53,24.31,22.2,17.72,17.63]},
+  "2023-24|9741|Plot11": {"campania":"2023-24","hibrido":"9741","plot":11,"silking":"2024-02-21","r6":"2024-05-20","kmpm":0.3366,"me_media":0.1188,"k_obs":0.01646,"sr_pre":14.23,"vpd_pre":0.497,"sr_post":9.02,"vpd_post":0.255,"obs_dias":[0,10,24,36,49,57],"obs_hg":[33.66,26.78,28.95,17.24,20.09,17.42]},
+  "2023-24|622|Plot13": {"campania":"2023-24","hibrido":"622","plot":13,"silking":"2024-02-15","r6":"2024-04-18","kmpm":0.3783,"me_media":0.1162,"k_obs":0.0151,"sr_pre":17.02,"vpd_pre":0.643,"sr_post":10.66,"vpd_post":0.329,"obs_dias":[0,6,15,22],"obs_hg":[37.83,31.57,24.29,21.52]},
+  "2023-24|7220|Plot14": {"campania":"2023-24","hibrido":"7220","plot":14,"silking":"2024-03-05","r6":"2024-05-20","kmpm":0.3597,"me_media":0.1188,"k_obs":0.02344,"sr_pre":13.48,"vpd_pre":0.433,"sr_post":9.02,"vpd_post":0.255,"obs_dias":[0,10,24,36,49,57],"obs_hg":[30.6,28.15,23.15,21.5,15.32,17.0]},
+  "2023-24|550|Plot15": {"campania":"2023-24","hibrido":"550","plot":15,"silking":"2024-02-20","r6":"2024-05-03","kmpm":0.3662,"me_media":0.1173,"k_obs":0.03414,"sr_pre":15.14,"vpd_pre":0.561,"sr_post":10.98,"vpd_post":0.264,"obs_dias":[0,7,17],"obs_hg":[27.68,24.7,29.25]},
+  "2023-24|979|Plot16": {"campania":"2023-24","hibrido":"979","plot":16,"silking":"2024-02-23","r6":"2024-05-20","kmpm":0.3594,"me_media":0.1188,"k_obs":0.00842,"sr_pre":14.02,"vpd_pre":0.472,"sr_post":9.02,"vpd_post":0.255,"obs_dias":[0,10,24,36,37,49,57],"obs_hg":[35.93,35.16,29.45,36.54,27.38,22.14,22.94]},
+}
+
 def hex_rgba(hex_color, alpha=0.13):
     h = hex_color.lstrip("#")
     r, g, b = int(h[0:2],16), int(h[2:4],16), int(h[4:6],16)
@@ -284,6 +340,43 @@ with st.sidebar:
         target_hg  = target_pct / 100
         dias_r6    = st.slider("Días estimados Silking → R6", 40, 90, 60,
                                 help="Se usa cuando no hay muestreo exacto en R6")
+
+    with st.expander("📚 Ejemplo del paper — Chazarreta 2023", expanded=False):
+        st.caption(
+            "Cargá datos de un híbrido publicado en Chazarreta et al. (2023) "
+            "en la pestaña **📋 Desde humedad observada** para verificar el modelo."
+        )
+        camps_disp = sorted(set(v["campania"] for v in EJEMPLOS_PAPER.values()))
+        ej_camp_sel = st.selectbox("Campaña", camps_disp, key="ej_camp_sel")
+        hibs_disp = sorted(set(
+            v["hibrido"] for v in EJEMPLOS_PAPER.values()
+            if v["campania"] == ej_camp_sel
+        ))
+        ej_hib_sel = st.selectbox("Híbrido", hibs_disp, key="ej_hib_sel")
+        plots_disp = sorted([
+            v["plot"] for v in EJEMPLOS_PAPER.values()
+            if v["campania"] == ej_camp_sel and v["hibrido"] == ej_hib_sel
+        ])
+        ej_plot_sel = st.selectbox("Plot", [str(p) for p in plots_disp], key="ej_plot_sel")
+        ej_key_sb = f"{ej_camp_sel}|{ej_hib_sel}|Plot{ej_plot_sel}"
+        if ej_key_sb in EJEMPLOS_PAPER:
+            ej_d = EJEMPLOS_PAPER[ej_key_sb]
+            st.caption(
+                f"Silking: **{ej_d['silking']}** · R6: **{ej_d['r6']}** · "
+                f"KMPM: **{ej_d['kmpm']*100:.1f}%** · k obs: **{ej_d['k_obs']:.5f}**"
+            )
+            if st.button("📥 Cargar en Tab 5", use_container_width=True, key="btn_ej"):
+                r6_ej = pd.to_datetime(ej_d["r6"]).date()
+                hum_ej = pd.DataFrame({
+                    "Fecha":  [r6_ej + timedelta(days=int(d)) for d in ej_d["obs_dias"]],
+                    "HG (%)": ej_d["obs_hg"],
+                })
+                st.session_state["ej_hum_df"]    = hum_ej
+                st.session_state["ej_r6"]         = r6_ej
+                st.session_state["ej_kmpm"]       = round(ej_d["kmpm"] * 100, 1)
+                st.session_state["ej_counter"]    = st.session_state.get("ej_counter", 0) + 1
+                st.session_state["ej_loaded_key"] = ej_key_sb
+                st.success(f"✅ {ej_d['hibrido']} Plot {ej_d['plot']} cargado")
 
     if st.button("▶ Analizar", type="primary", use_container_width=True):
         st.session_state["analizado"] = True
@@ -771,6 +864,19 @@ with tab5:
         "El modelo ajusta **k** desde tus datos y proyecta hasta la humedad objetivo."
     )
 
+    # Si se cargó un ejemplo del paper, mostrarlo
+    if "ej_loaded_key" in st.session_state:
+        ej_lk = st.session_state["ej_loaded_key"]
+        st.info(
+            f"📚 Ejemplo cargado: **{ej_lk.replace('|', ' · ')}** "
+            f"(Chazarreta et al. 2023, Pergamino) — "
+            f"podés editar los datos o limpiarlos con el botón ↓"
+        )
+        if st.button("🗑 Limpiar ejemplo", key="btn_clear_ej"):
+            for k in ["ej_hum_df","ej_r6","ej_kmpm","ej_loaded_key"]:
+                st.session_state.pop(k, None)
+            st.rerun()
+
     col5a, col5b = st.columns(2)
     with col5a:
         st.markdown("##### Mediciones de humedad post-R6")
@@ -778,18 +884,23 @@ with tab5:
             "Fecha":  [date(2023, 6, 2), date(2023, 6, 16), date(2023, 6, 30)],
             "HG (%)": [28.5, 22.1, 16.3],
         })
+        hum_init = st.session_state.get("ej_hum_df", hum_default)
+        ej_count = st.session_state.get("ej_counter", 0)
         hum_raw = st.data_editor(
-            hum_default, num_rows="dynamic", use_container_width=True,
+            hum_init, num_rows="dynamic", use_container_width=True,
             column_config={
                 "Fecha":   st.column_config.DateColumn("Fecha", format="DD/MM/YYYY"),
                 "HG (%)": st.column_config.NumberColumn("HG (%)", format="%.1f",
                                                          min_value=5.0, max_value=60.0),
-            }, key="hum5"
+            }, key=f"hum5_{ej_count}"
+        )
+        _r6_default = st.session_state.get(
+            "ej_r6", fecha_r6.date() if hasattr(fecha_r6, "date") else fecha_r6
         )
         fecha_r6_5 = st.date_input("Fecha de R6 (inicio del secado)",
-                                    value=fecha_r6.date() if hasattr(fecha_r6, "date") else fecha_r6,
-                                    key="r6_5")
-        kmpm_5 = st.number_input("HG en R6 — KMPM (%)", value=round(kmpm_val*100, 1),
+                                    value=_r6_default, key="r6_5")
+        _kmpm_default = st.session_state.get("ej_kmpm", round(kmpm_val*100, 1))
+        kmpm_5 = st.number_input("HG en R6 — KMPM (%)", value=float(_kmpm_default),
                                    min_value=25.0, max_value=50.0, step=0.5, key="kmpm5") / 100
 
     with col5b:
@@ -929,6 +1040,117 @@ with tab5:
             f"Me media: {r['Me']:.4f}  ·  SR: {r['sr']:.1f} MJ/m²/d  ·  "
             f"VPD: {r['vpd']:.2f} kPa  ·  Localidad: {r['loc']}"
         )
+
+    # ── Validación con datos del paper ────────────────────────────────────────
+    st.divider()
+    with st.expander("🔬 Validación con datos de Chazarreta et al. (2023)", expanded=False):
+        st.markdown(
+            """
+            Compará las predicciones del modelo contra datos reales publicados en
+            **Chazarreta et al. (2023)**. Se grafican cuatro curvas:
+
+            | Curva | Descripción |
+            |-------|-------------|
+            | **k obs** | k ajustado a los datos observados de ese híbrido (RMSE mínimo) |
+            | **kpre** | k calculado con el clima silking→R6 (ecuación del paper) |
+            | **kpost** | k calculado con el clima R6→cosecha (ecuación del paper) |
+            | **k cte** | k constante = 0.062 (referencia) |
+
+            La **Me media** usada es el promedio del período post-R6 del ensayo original.
+            Un buen modelo debería tener kpre o kpost cercano a k obs.
+            """
+        )
+
+        camps_v = sorted(set(v["campania"] for v in EJEMPLOS_PAPER.values()))
+        col_v1, col_v2, col_v3 = st.columns(3)
+        ej_camp_v = col_v1.selectbox("Campaña", camps_v, key="ej_camp_v")
+        hibs_v = sorted(set(
+            v["hibrido"] for v in EJEMPLOS_PAPER.values()
+            if v["campania"] == ej_camp_v
+        ))
+        ej_hib_v  = col_v2.selectbox("Híbrido", hibs_v, key="ej_hib_v")
+        plots_v = sorted([
+            v["plot"] for v in EJEMPLOS_PAPER.values()
+            if v["campania"] == ej_camp_v and v["hibrido"] == ej_hib_v
+        ])
+        ej_plot_v = col_v3.selectbox("Plot", [str(p) for p in plots_v], key="ej_plot_v")
+
+        vk = f"{ej_camp_v}|{ej_hib_v}|Plot{ej_plot_v}"
+        if vk in EJEMPLOS_PAPER:
+            ej = EJEMPLOS_PAPER[vk]
+            dias_obs_v  = ej["obs_dias"]
+            hg_obs_v    = ej["obs_hg"]
+            kmpm_ej     = ej["kmpm"]
+            Me_ej       = ej["me_media"]
+            k_obs_ej    = ej["k_obs"]
+            n_dias_v    = max(dias_obs_v) + 40
+            dias_rng    = list(range(n_dias_v))
+
+            # k obs (ajuste original del paper)
+            curva_kobs_v = [(kmpm_ej - Me_ej) * np.exp(-k_obs_ej * d) + Me_ej
+                             for d in dias_rng]
+            # kpre y kpost calculados con las variables climáticas del paper
+            kpre_ej, kpost_ej = calc_k(ej["sr_pre"], ej["vpd_pre"],
+                                         ej["sr_post"], ej["vpd_post"])
+            Me_arr_v          = np.full(n_dias_v, Me_ej)
+            curva_kpre_v  = predecir_secado(kmpm_ej, Me_arr_v, kpre_ej,  n=n_dias_v)
+            curva_kpost_v = predecir_secado(kmpm_ej, Me_arr_v, kpost_ej, n=n_dias_v)
+            curva_kc_v    = predecir_secado(kmpm_ej, np.full(n_dias_v, 0.10),
+                                             K_CONST, n=n_dias_v)
+
+            fig_val = go.Figure()
+            fig_val.add_trace(go.Scatter(
+                x=dias_obs_v, y=hg_obs_v, mode="markers",
+                name="Observado (paper)",
+                marker=dict(color="black", size=12, symbol="circle-open",
+                            line=dict(width=2.5, color="black"))
+            ))
+            fig_val.add_trace(go.Scatter(
+                x=dias_rng, y=[c * 100 for c in curva_kobs_v], mode="lines",
+                name=f"k obs = {k_obs_ej:.5f}",
+                line=dict(color=COLORS[0], width=2.5)
+            ))
+            fig_val.add_trace(go.Scatter(
+                x=dias_rng, y=curva_kpre_v[:n_dias_v] * 100, mode="lines",
+                name=f"kpre = {kpre_ej:.5f}",
+                line=dict(color=COLORS[1], width=2.5, dash="dash")
+            ))
+            fig_val.add_trace(go.Scatter(
+                x=dias_rng, y=curva_kpost_v[:n_dias_v] * 100, mode="lines",
+                name=f"kpost = {kpost_ej:.5f}",
+                line=dict(color=COLORS[2], width=2.5, dash="dot")
+            ))
+            fig_val.add_trace(go.Scatter(
+                x=dias_rng, y=curva_kc_v[:n_dias_v] * 100, mode="lines",
+                name=f"k cte = {K_CONST:.3f}",
+                line=dict(color=COLORS[4], width=1.5, dash="dashdot")
+            ))
+            fig_val.update_layout(
+                title=(
+                    f"{ej['hibrido']} – Plot {ej['plot']} – {ej['campania']}  ·  "
+                    f"R6: {ej['r6']}  ·  KMPM: {kmpm_ej*100:.1f}%  ·  "
+                    f"Me media: {Me_ej*100:.1f}%"
+                ),
+                xaxis_title="Días post-R6",
+                yaxis_title="Humedad del grano (%)",
+                height=450, plot_bgcolor="white", paper_bgcolor="white",
+                legend=dict(x=0.55, y=0.99)
+            )
+            st.plotly_chart(fig_val, width="stretch")
+
+            # Métricas de comparación
+            cv1, cv2, cv3, cv4, cv5, cv6 = st.columns(6)
+            cv1.metric("KMPM (R6)",       f"{kmpm_ej*100:.1f}%")
+            cv2.metric("Me media",         f"{Me_ej*100:.1f}%")
+            cv3.metric("k obs (ajust.)",   f"{k_obs_ej:.5f}")
+            cv4.metric("kpre (modelo)",    f"{kpre_ej:.5f}")
+            cv5.metric("kpost (modelo)",   f"{kpost_ej:.5f}")
+            cv6.metric("k constante",      f"{K_CONST:.3f}")
+            st.caption(
+                f"SR pre-R6: {ej['sr_pre']} MJ/m²/d  ·  VPD pre: {ej['vpd_pre']:.3f} kPa  ·  "
+                f"SR post-R6: {ej['sr_post']} MJ/m²/d  ·  VPD post: {ej['vpd_post']:.3f} kPa  ·  "
+                f"Localidad: Pergamino (−33.96°, −60.57°)"
+            )
 
 # ── Footer ────────────────────────────────────────────────────────────────────
 st.divider()
